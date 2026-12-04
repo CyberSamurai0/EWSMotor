@@ -11,13 +11,13 @@
 #define VERSION_PATCH 1
 
 #define SERVO_GPIO 15
-#define SERVO_MIN_PULSE_US 1000
-#define SERVO_MAX_PULSE_US 2024
+#define SERVO_MIN_PULSE_US 500
+#define SERVO_MAX_PULSE_US 2500
 #define SERVO_PERIOD_US 20000
 #define SERVO_TRAVEL_MS 2500
 
 // Set to 1 to enable debug mode, which waits for a USB serial connection before proceeding
-#define BOOT_DEBUG 0
+#define BOOT_DEBUG 1
 
 int main()
 {
@@ -66,9 +66,13 @@ int main()
     pwm_init(slice_num, &config, true);
     pwm_set_gpio_level(SERVO_GPIO, SERVO_MIN_PULSE_US);
 
+    printf("Servo initialized on GPIO %d\n", SERVO_GPIO);
+
     while (true) {
+        printf("Max\n");
         sleep_ms(SERVO_TRAVEL_MS);
         pwm_set_gpio_level(SERVO_GPIO, SERVO_MAX_PULSE_US);
+        printf("Min\n");
         sleep_ms(SERVO_TRAVEL_MS);
         pwm_set_gpio_level(SERVO_GPIO, SERVO_MIN_PULSE_US);
     }
