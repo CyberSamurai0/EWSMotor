@@ -1,6 +1,6 @@
 build/*
-!build/LegoElevator.hex
-!build/LegoElevator.uf2
+!build/EWSMotor.hex
+!build/EWSMotor.uf2
 !.vscode/*
 .DS_Store
 schematic/.history/
