@@ -8,7 +8,7 @@
 // Semantic versioning for build tracking
 #define VERSION_MAJOR 0
 #define VERSION_MINOR 1
-#define VERSION_PATCH 1
+#define VERSION_PATCH 2
 
 #define SERVO_GPIO 15
 #define SERVO_MIN_PULSE_US 500
