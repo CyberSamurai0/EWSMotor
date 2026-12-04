@@ -8,13 +8,18 @@
 // Semantic versioning for build tracking
 #define VERSION_MAJOR 0
 #define VERSION_MINOR 1
-#define VERSION_PATCH 2
+#define VERSION_PATCH 3
 
 #define SERVO_GPIO 15
-#define SERVO_MIN_PULSE_US 500
-#define SERVO_MAX_PULSE_US 2500
+#define SERVO_MIN_PULSE_US 550
+#define SERVO_MAX_PULSE_US 2450
+#define SERVO_POS_0_PULSE_US SERVO_MIN_PULSE_US
+#define SERVO_POS_90_PULSE_US ((SERVO_MIN_PULSE_US + SERVO_MAX_PULSE_US) / 2)
+#define SERVO_POS_180_PULSE_US SERVO_MAX_PULSE_US
 #define SERVO_PERIOD_US 20000
-#define SERVO_TRAVEL_MS 2500
+#define SERVO_POS_0_DWELL_MS 2000
+#define SERVO_POS_90_DWELL_MS 8000
+#define SERVO_POS_180_DWELL_MS 2000
 
 // Set to 1 to enable debug mode, which waits for a USB serial connection before proceeding
 #define BOOT_DEBUG 0
@@ -64,16 +69,25 @@ int main()
     pwm_config_set_clkdiv(&config, 125.0f);
     pwm_config_set_wrap(&config, SERVO_PERIOD_US - 1);
     pwm_init(slice_num, &config, true);
-    pwm_set_gpio_level(SERVO_GPIO, SERVO_MIN_PULSE_US);
+    pwm_set_gpio_level(SERVO_GPIO, SERVO_POS_0_PULSE_US);
 
     printf("Servo initialized on GPIO %d\n", SERVO_GPIO);
 
     while (true) {
-        printf("Max\n");
-        sleep_ms(SERVO_TRAVEL_MS);
-        pwm_set_gpio_level(SERVO_GPIO, SERVO_MAX_PULSE_US);
-        printf("Min\n");
-        sleep_ms(SERVO_TRAVEL_MS);
-        pwm_set_gpio_level(SERVO_GPIO, SERVO_MIN_PULSE_US);
+        printf("Position 1 (0 degrees)\n");
+        sleep_ms(SERVO_POS_0_DWELL_MS);
+        pwm_set_gpio_level(SERVO_GPIO, SERVO_POS_90_PULSE_US);
+
+        printf("Position 2 (90 degrees)\n");
+        sleep_ms(SERVO_POS_90_DWELL_MS);
+        pwm_set_gpio_level(SERVO_GPIO, SERVO_POS_180_PULSE_US);
+
+        printf("Position 3 (180 degrees)\n");
+        sleep_ms(SERVO_POS_180_DWELL_MS);
+        pwm_set_gpio_level(SERVO_GPIO, SERVO_POS_90_PULSE_US);
+
+        printf("Position 2 (90 degrees)\n");
+        sleep_ms(SERVO_POS_90_DWELL_MS);
+        pwm_set_gpio_level(SERVO_GPIO, SERVO_POS_0_PULSE_US);
     }
 }
