@@ -17,7 +17,7 @@
 #define SERVO_TRAVEL_MS 2500
 
 // Set to 1 to enable debug mode, which waits for a USB serial connection before proceeding
-#define BOOT_DEBUG 1
+#define BOOT_DEBUG 0
 
 int main()
 {
